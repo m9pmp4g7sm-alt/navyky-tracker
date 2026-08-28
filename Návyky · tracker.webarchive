@@ -1,0 +1,319 @@
+bplist00�_WebMainResource�	
+^WebResourceURL_WebResourceTextEncodingName_WebResourceData_WebResourceMIMEType_WebResourceFrameName_1file:///Users/mariogalbavy/Downloads/index_5.htmlUUTF-8O3F<!DOCTYPE html><html lang="sk"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Návyky · tracker</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<style>
+  :root {
+    --bg: #F4F3EF;
+    --card: #FFFFFF;
+    --ink: #1E2A32;
+    --ink-soft: #5B6B73;
+    --ink-faint: #97A3A8;
+    --line: #E4E1D8;
+    --teal: #0F6E56;
+    --teal-bg: #E1F0EA;
+    --amber: #A9691A;
+    --amber-bg: #F7ECDC;
+    --accent: #2C5364;
+    --radius: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px 64px;
+  }
+  main { width: 100%; max-width: 480px; }
+  .brand {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+  }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--accent);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-mark i { color: #fff; font-size: 18px; }
+  .brand-text { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+  .brand-sub { font-size: 12px; color: var(--ink-faint); }
+
+  .header-row { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+  .date-label { font-size: 13px; color: var(--ink-soft); text-transform: capitalize; }
+  .day-label { font-size: 20px; font-weight: 600; margin-top: 2px; }
+  .streak { text-align: right; }
+  .streak-num { font-size: 30px; font-weight: 700; color: var(--teal); line-height: 1; }
+  .streak-label { font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
+
+  .checklist { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 16px; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    text-align: left; width: 100%; font: inherit; color: inherit;
+  }
+  .item:active { transform: scale(0.99); }
+  .item.done { background: var(--teal-bg); border-color: #BFE0D2; }
+  .dot {
+    width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .item.done .dot { border-color: var(--teal); background: var(--teal); }
+  .dot i { font-size: 13px; color: #fff; display: none; }
+  .item.done .dot i { display: block; }
+  .item i.item-icon { font-size: 19px; color: var(--ink-soft); }
+  .item.done i.item-icon { color: var(--teal); }
+  .item-label { font-size: 14.5px; font-weight: 500; }
+
+  .week-title { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+  .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 32px; }
+  .week-cell { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .week-day { font-size: 10.5px; color: var(--ink-faint); }
+  .week-box {
+    width: 100%; aspect-ratio: 1; border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 600; background: var(--card);
+    border: 1px solid var(--line); color: var(--ink-faint);
+  }
+  .week-box.full { background: var(--teal-bg); border-color: #BFE0D2; color: var(--teal); }
+  .week-box.partial { background: var(--amber-bg); border-color: #EBD3AC; color: var(--amber); }
+  .week-box.today { box-shadow: 0 0 0 1.5px var(--accent) inset; }
+
+  .setup {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6;
+  }
+  .setup input {
+    width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); font-size: 14px; font-family: inherit;
+  }
+  .setup button {
+    margin-top: 12px; width: 100%; padding: 11px; border-radius: 10px; border: none;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .setup .err { color: #A32D2D; font-size: 12.5px; margin-top: 8px; display: none; }
+  .status { font-size: 11.5px; color: var(--ink-faint); text-align: center; margin-top: 18px; }
+  .status.offline { color: #A9691A; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="brand-mark"><i class="ti ti-moon-stars"></i></div>
+    <div>
+      <div class="brand-text">Návyky</div>
+      <div class="brand-sub">spánok · tréning · čítanie</div>
+    </div>
+  </div>
+
+  <div id="setup-screen" class="setup" style="display:none;">
+    <div id="setup-text"></div>
+    <input id="db-url" type="text" placeholder="https://tvoj-subdomain.tvoj-region.nhost.run/v1/graphql">
+    <button id="db-save">Uložiť a pripojiť</button>
+    <div class="err" id="db-err">Skontroluj, či adresa končí na /v1/graphql.</div>
+  </div>
+
+  <div id="app-screen" style="display: block;">
+    <div class="header-row">
+      <div>
+        <div class="date-label" id="date-label">piatok, 28. augusta</div>
+        <div class="day-label">Dnešok</div>
+      </div>
+      <div class="streak">
+        <div class="streak-num" id="streak-num">0</div>
+        <div class="streak-label">dní v rade</div>
+      </div>
+    </div>
+
+    <div class="checklist" id="checklist"><button class="item" aria-pressed="false"><span class="dot"><i class="ti ti-check" aria-hidden="true"></i></span><i class="ti ti-moon item-icon" aria-hidden="true"></i><span class="item-label">Curfew do 00:00</span></button><button class="item" aria-pressed="false"><span class="dot"><i class="ti ti-check" aria-hidden="true"></i></span><i class="ti ti-yoga item-icon" aria-hidden="true"></i><span class="item-label">Meditácia</span></button><button class="item" aria-pressed="false"><span class="dot"><i class="ti ti-check" aria-hidden="true"></i></span><i class="ti ti-book item-icon" aria-hidden="true"></i><span class="item-label">Čítanie / vzdelávanie</span></button></div>
+
+    <div class="week-title">Posledných 7 dní</div>
+    <div class="week-grid" id="week"><div class="week-cell"><div class="week-day">So</div><div class="week-box">22</div></div><div class="week-cell"><div class="week-day">Ne</div><div class="week-box">23</div></div><div class="week-cell"><div class="week-day">Po</div><div class="week-box">24</div></div><div class="week-cell"><div class="week-day">Ut</div><div class="week-box">25</div></div><div class="week-cell"><div class="week-day">St</div><div class="week-box">26</div></div><div class="week-cell"><div class="week-day">Št</div><div class="week-box">27</div></div><div class="week-cell"><div class="week-day">Pi</div><div class="week-box today">28</div></div></div>
+
+    <div class="status offline" id="status">Offline — zmeny sa uložia pri ďalšom pripojení</div>
+  </div>
+</main>
+
+<script>
+(function () {
+  const ITEMS = [
+    { key: "curfew", label: "Curfew do 00:00", icon: "ti-moon", always: true },
+    { key: "meditation", label: "Meditácia", icon: "ti-yoga", always: true },
+    { key: "reading", label: "Čítanie / vzdelávanie", icon: "ti-book", always: true },
+    { key: "training", label: "Silový tréning", icon: "ti-barbell", trainingDay: true },
+  ];
+  const DAY_NAMES = ["Ne","Po","Ut","St","Št","Pi","So"];
+  const TRAINING_DAYS = [1, 4, 6];
+
+  const today = new Date();
+  const todayKey = fmt(today);
+
+  function fmt(d) { return d.toISOString().slice(0, 10); }
+  function isTrainingDay(d) { return TRAINING_DAYS.includes(d.getDay()); }
+  function relevantItems(d) {
+    return ITEMS.filter(i => i.always || (i.trainingDay && isTrainingDay(d)));
+  }
+
+  let dbUrl = localStorage.getItem("habit_db_url");
+  const cache = {};
+
+  function setStatus(text, offline) {
+    const el = document.getElementById("status");
+    if (!el) return;
+    el.textContent = text;
+    el.className = "status" + (offline ? " offline" : "");
+  }
+
+  async function gql(query, variables) {
+    const res = await fetch(dbUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, variables }),
+    });
+    const json = await res.json();
+    if (json.errors) throw new Error(json.errors[0].message);
+    return json.data;
+  }
+
+  async function loadDay(key) {
+    if (cache[key]) return cache[key];
+    if (!dbUrl) return {};
+    try {
+      const data = await gql(
+        "query GetDay($key: String!) { days_by_pk(day_key: $key) { data } }",
+        { key }
+      );
+      const value = (data && data.days_by_pk && data.days_by_pk.data) || {};
+      cache[key] = value;
+      return value;
+    } catch (e) {
+      setStatus("Offline — zmeny sa uložia pri ďalšom pripojení", true);
+      return cache[key] || {};
+    }
+  }
+
+  async function saveDay(key, data) {
+    cache[key] = data;
+    if (!dbUrl) return;
+    try {
+      await gql(
+        "mutation SetDay($key: String!, $data: jsonb!) { insert_days_one(object: {day_key: $key, data: $data}, on_conflict: {constraint: days_pkey, update_columns: [data]}) { day_key } }",
+        { key, data }
+      );
+      setStatus("Synchronizované", false);
+    } catch (e) {
+      setStatus("Offline — zmeny sa uložia pri ďalšom pripojení", true);
+    }
+  }
+
+  function dayScore(data, d) {
+    const rel = relevantItems(d);
+    const done = rel.filter(i => data[i.key]).length;
+    return { done, total: rel.length };
+  }
+
+  async function computeStreak() {
+    let streak = 0;
+    let d = new Date(today);
+    while (true) {
+      const key = fmt(d);
+      const data = await loadDay(key);
+      const { done, total } = dayScore(data, d);
+      if (total > 0 && done === total) {
+        streak++;
+        d.setDate(d.getDate() - 1);
+      } else if (key === todayKey) {
+        d.setDate(d.getDate() - 1);
+        continue;
+      } else break;
+    }
+    return streak;
+  }
+
+  async function renderChecklist() {
+    const data = await loadDay(todayKey);
+    const container = document.getElementById("checklist");
+    container.innerHTML = "";
+    relevantItems(today).forEach(item => {
+      const done = !!data[item.key];
+      const btn = document.createElement("button");
+      btn.className = "item" + (done ? " done" : "");
+      btn.setAttribute("aria-pressed", done ? "true" : "false");
+      btn.innerHTML =
+        '<span class="dot"><i class="ti ti-check" aria-hidden="true"></i></span>' +
+        '<i class="ti ' + item.icon + ' item-icon" aria-hidden="true"></i>' +
+        '<span class="item-label">' + item.label + '</span>';
+      btn.onclick = async () => {
+        const d = await loadDay(todayKey);
+        d[item.key] = !d[item.key];
+        await saveDay(todayKey, d);
+        await renderAll();
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  async function renderWeek() {
+    const container = document.getElementById("week");
+    container.innerHTML = "";
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(today);
+      d.setDate(d.getDate() - i);
+      const key = fmt(d);
+      const data = await loadDay(key);
+      const { done, total } = dayScore(data, d);
+      const full = total > 0 && done === total;
+      const partial = done > 0 && !full;
+      const cell = document.createElement("div");
+      cell.className = "week-cell";
+      cell.innerHTML =
+        '<div class="week-day">' + DAY_NAMES[d.getDay()] + '</div>' +
+        '<div class="week-box' + (full ? " full" : partial ? " partial" : "") + (key === todayKey ? " today" : "") + '">' + d.getDate() + '</div>';
+      container.appendChild(cell);
+    }
+  }
+
+  async function renderAll() {
+    document.getElementById("date-label").textContent =
+      today.toLocaleDateString("sk-SK", { weekday: "long", day: "numeric", month: "long" });
+    await renderChecklist();
+    await renderWeek();
+    document.getElementById("streak-num").textContent = await computeStreak();
+  }
+
+  function showSetup() {
+    document.getElementById("setup-screen").style.display = "block";
+    document.getElementById("app-screen").style.display = "none";
+    document.getElementById("setup-text").textContent =
+      "Pri prvom otvorení vlož adresu GraphQL endpointu tvojho Nhost projektu (nájdeš ju v Nhost konzole). Táto adresa sa uloží v prehliadači, nebudeš ju musieť zadávať znova.";
+  }
+
+  function showApp() {
+    document.getElementById("setup-screen").style.display = "none";
+    document.getElementById("app-screen").style.display = "block";
+    renderAll();
+  }
+
+  document.getElementById("db-save").onclick = () => {
+    const val = document.getElementById("db-url").value.trim();
+    const err = document.getElementById("db-err");
+    if (!/^https:\/\/.+\/v1\/graphql$/.test(val)) {
+      err.style.display = "block";
+      return;
+    }
+    err.style.display = "none";
+    dbUrl = val;
+    localStorage.setItem("habit_db_url", val);
+    showApp();
+  };
+
+  if (dbUrl) showApp();
+  else showSetup();
+})();
+</script>
+
+
+</body></html>Ytext/htmlP    ( 7 U g } � � �44"                           4#
